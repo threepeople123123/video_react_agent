@@ -2,6 +2,7 @@ from enum import StrEnum
 
 
 class SeedanceGenerateVideoActivityNameEnum(StrEnum):
+
     PLAN= "plan"
     IMAGE= "generate_image"
     VIDEO= "generate_video"
