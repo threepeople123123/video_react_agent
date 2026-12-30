@@ -16,7 +16,7 @@ from app.temporal.worker.video_generate_worker.schema.storyboard_generate_schema
 logger = get_logger(__name__)
 
 @activity.defn
-async def storyboard_generate_activity(param:  ):
+async def storyboard_generate_activity(param:StoryboardGenerateParam):
     requirement = param.requirement
     video = param.video
     pictures = param.pictures

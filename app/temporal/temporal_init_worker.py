@@ -46,14 +46,13 @@ async def video_worker_context():
             ,workflows=[VideoGenerateWorkflow, VideoTaskWorkflow]
             ,activities=list(VIDEO_GENERATE_ACTIVITIES.values()),
         ))
-        for name, function in VIDEO_GENERATE_ACTIVITIES.items():
-            policy = settings.media.get_queue(name)
+        for item, function in VIDEO_GENERATE_ACTIVITIES.items():
             await stack.enter_async_context(Worker(
                 client
-                ,task_queue=f"{generate_video_work_name}_{name}"
+                ,task_queue=item.name
                 ,activities=[function]
-                ,max_concurrent_activities=policy.concurrency
-                ,max_task_queue_activities_per_second=policy.starts_per_second
+                ,max_concurrent_activities=item.max_concurrent_activities
+                ,max_task_queue_activities_per_second=item.max_task_queue_activities_per_second
                 ,interceptors=[HeartbeatInterceptor()],
             ))
 
@@ -66,14 +65,13 @@ async def video_worker_context():
             ,workflows=[EditVideoTaskWorkflow]
             ,activities=list(EDIT_VIDEO_ACTIVITIES.values()),
         ))
-        for name, function in EDIT_VIDEO_ACTIVITIES.items():
-            policy = settings.media.get_queue(name)
+        for item, function in EDIT_VIDEO_ACTIVITIES.items():
             await stack.enter_async_context(Worker(
                 client
-                ,task_queue=name
+                ,task_queue=item.name
                 ,activities=[function]
-                ,max_concurrent_activities=policy.concurrency
-                ,max_task_queue_activities_per_second=policy.starts_per_second
+                ,max_concurrent_activities=item.max_concurrent_activities
+                ,max_task_queue_activities_per_second=item.max_task_queue_activities_per_second
                 ,interceptors=[HeartbeatInterceptor()],
             ))
 
