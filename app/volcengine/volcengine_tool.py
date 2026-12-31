@@ -7,6 +7,7 @@ from volcenginesdkarkruntime._exceptions import ArkAPIConnectionError, ArkAPISta
 
 from app.common.config import settings
 from app.log.get_logger import get_logger
+from app.temporal.worker.video_generate_worker.schema.video_activity_schema import GenerateVideoActivityResult
 from app.volcengine.volcengine_build_message import SeedanceVideoMessageBody
 from app.volcengine.volcengine_client import get_async_seedance_generate_video_client
 from app.temporal.worker.video_generate_worker.schema.worker_generate_video_schema import GenerateVideoWorkerResult
@@ -14,7 +15,7 @@ from app.temporal.worker.video_generate_worker.schema.worker_generate_video_sche
 logger = get_logger(__name__)
 
 
-async def _poll_video(tasks, task_id: str, index: int) -> GenerateVideoWorkerResult:
+async def _poll_video(tasks, task_id: str, index: int) -> GenerateVideoActivityResult:
     """查询可重试。连续失败计数在收到有效状态后归零。"""
     config = settings.media
     failures = 0
@@ -36,7 +37,7 @@ async def _poll_video(tasks, task_id: str, index: int) -> GenerateVideoWorkerRes
             content = response.content
             if not content or not content.video_url:
                 raise RuntimeError(f"视频任务 {task_id} 成功但没有视频地址")
-            return GenerateVideoWorkerResult(
+            return GenerateVideoActivityResult(
                 video_url=content.video_url, video_index=index,
                 return_last_frame=getattr(content, "last_frame_url", None),
                 video_type=response.output_format or "mp4",
@@ -46,7 +47,7 @@ async def _poll_video(tasks, task_id: str, index: int) -> GenerateVideoWorkerRes
         await asyncio.sleep(config.poll_seconds)
 
 
-async def video_generate(message_body: SeedanceVideoMessageBody, duration: int, index: int, task_id: str | None = None) -> GenerateVideoWorkerResult:
+async def video_generate(message_body: SeedanceVideoMessageBody, duration: int, index: int, task_id: str | None = None) -> GenerateVideoActivityResult:
     async with get_async_seedance_generate_video_client() as client:
         tasks = client.content_generation.tasks
         # 创建可能计费。查询失败或超时都保留原 task_id，禁止回到创建步骤。

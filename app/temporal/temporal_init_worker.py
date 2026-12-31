@@ -6,7 +6,7 @@ from temporalio import activity
 from temporalio.worker import ActivityInboundInterceptor, Interceptor, Worker
 
 from app.common.config import settings
-from app.temporal.config.activity_define_config import VIDEO_GENERATE_ACTIVITIES, EDIT_VIDEO_ACTIVITIES
+from app.temporal.worker.video_generate_worker.define.activity_define_config import VIDEO_GENERATE_ACTIVITIES, EDIT_VIDEO_ACTIVITIES
 from app.temporal.client.temporal_client import get_temporal_client
 from app.temporal.worker.las_video_edit_worker.worker.video_edit_worker import EditVideoTaskWorkflow
 from app.temporal.worker.video_generate_worker.worker.generate_video_worker import VideoGenerateWorkflow

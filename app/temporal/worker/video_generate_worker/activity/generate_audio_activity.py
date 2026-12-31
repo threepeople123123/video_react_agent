@@ -10,11 +10,11 @@ from app.common.config import settings
 from app.http_client.http_client import AsyncHttpClient
 from app.langfuse.langfuse_tool import send_langfuse_trace
 from app.log.get_logger import get_logger
+from app.temporal.worker.video_generate_worker.schema.activity_define_enum_schema import AudioTypeEnum
+from app.temporal.worker.video_generate_worker.schema.generate_audio_schema import GenerateAudioActivityParam, \
+    GenerateAudioActivityResult
 from app.volcengine.volcengine_build_message import build_seedance_audio_message
 from app.volcengine.volcengine_result_execute import parse_audio_result
-from app.temporal.worker.video_generate_worker.schema.activity_define_enum_schema import AudioTypeEnum
-from app.temporal.worker.video_generate_worker.schema.generate_audio_schema import GenerateAudioParam
-from app.temporal.worker.video_generate_worker.schema.worker_generate_video_schema import GenerateVideoWorkerResult
 
 logger = get_logger(__name__)
 
@@ -35,7 +35,7 @@ def _retry_delay(response: httpx.Response, attempt: int) -> timedelta:
 
 
 @activity.defn
-async def generate_audio_activity(param: GenerateAudioParam) -> GenerateVideoWorkerResult:
+async def generate_audio_activity(param: GenerateAudioActivityParam) -> GenerateAudioActivityResult:
     audio = param.storyboard_audio
     name = f"generate_audio_activity_{audio.audio_type.value}"
     context = f"trace={param.trace_id} audio={audio.index} shot={audio.video_index} type={audio.audio_type.value}"
@@ -73,8 +73,10 @@ async def generate_audio_activity(param: GenerateAudioParam) -> GenerateVideoWor
         urls = [item.url for item in parsed.content.audios if item.url] if parsed.content else []
         if not urls:
             raise ValueError("音频响应缺少可下载地址")
+
         send_langfuse_trace(trace_id=param.trace_id, name=name, input=audio, output=parsed)
-        return GenerateVideoWorkerResult(
+
+        return GenerateAudioActivityResult(
             audio_urls=urls
             ,video_index=audio.video_index
             ,audio_index=audio.index

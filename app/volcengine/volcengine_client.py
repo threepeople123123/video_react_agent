@@ -9,6 +9,4 @@ def get_async_seedance_generate_video_client() -> AsyncArk:
         raise ValueError("请配置 api_key（火山方舟 API Key），视频生成接口不支持 AK/SK 鉴权")
     return AsyncArk(api_key=settings.volcengine_api_key, max_retries=0, timeout=settings.media.request_timeout)
 
-import httpx
-
 

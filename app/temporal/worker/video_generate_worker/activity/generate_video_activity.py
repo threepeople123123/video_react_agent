@@ -2,15 +2,14 @@ from temporalio import activity
 
 from app.langfuse.langfuse_tool import send_langfuse_trace
 from app.log.get_logger import get_logger
-from app.temporal.worker.video_generate_worker.schema.video_activity_schema import GenerateVideoParam
-from app.temporal.worker.video_generate_worker.schema.worker_generate_video_schema import GenerateVideoWorkerParam, GenerateVideoWorkerResult
-
+from app.temporal.worker.video_generate_worker.schema.video_activity_schema import GenerateVideoActivityParam, \
+    GenerateVideoActivityResult
 
 logger = get_logger(__name__)
 
 
 @activity.defn
-async def generate_video_activity(param:GenerateVideoParam) -> GenerateVideoWorkerResult:
+async def generate_video_activity(param:GenerateVideoActivityParam) -> GenerateVideoActivityResult:
     from app.volcengine.volcengine_build_message import build_seedance_video_message
     from app.volcengine.volcengine_tool import video_generate
 

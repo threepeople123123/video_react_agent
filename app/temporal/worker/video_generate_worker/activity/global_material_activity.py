@@ -3,16 +3,16 @@ from temporalio import activity
 from app.agent.message.build_message import BuildMessage
 from app.agent.message.build_model_option import build_model_options
 from app.agent.prompt.template_prompt import GLOBAL_MATERIAL_SYSTEM_PROMPT, GLOBAL_MATERIAL_USER_PROMPT
-from app.agent.schmea.global_material_schame import GlobalMaterial
 from app.langfuse.langfuse_tool import send_langfuse_trace
 from app.log.get_logger import get_logger
 from app.model.model import get_mini_model
-from app.temporal.worker.video_generate_worker.schema.global_material_schame import GlobalMaterialParam
+from app.temporal.worker.video_generate_worker.schema.global_material_schame import GlobalMaterialParam, \
+    GlobalMaterialResult
 
 logger = get_logger(__name__)
 
 @activity.defn
-async def global_material_activity(param:GlobalMaterialParam) -> GlobalMaterial:
+async def global_material_activity(param:GlobalMaterialParam) -> GlobalMaterialResult:
     requirement = param.requirement
     trace_id = param.trace_id
     picture = param.pictures
@@ -24,7 +24,7 @@ async def global_material_activity(param:GlobalMaterialParam) -> GlobalMaterial:
     model_options  = build_model_options(reasoning_effort="none").model_dump(exclude_none=True)
 
     model = await get_mini_model()
-    structured_model = model.with_structured_output(GlobalMaterial)
+    structured_model = model.with_structured_output(GlobalMaterialResult)
 
     for index in range(2):
         try:

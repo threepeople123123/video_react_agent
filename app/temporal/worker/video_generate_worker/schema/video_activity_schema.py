@@ -2,7 +2,7 @@ from app.common.video_options import VideoOptions
 from pydantic import BaseModel, Field
 
 
-class GenerateVideoParam(BaseModel):
+class GenerateVideoActivityParam(BaseModel):
     options: VideoOptions = Field(default_factory=VideoOptions)
     task_id: str | None = None  # 查询失败时恢复原来的远端任务
     first_frame: str | None = None
@@ -14,3 +14,12 @@ class GenerateVideoParam(BaseModel):
     trace_id: str
     picture_url_list: list[str] = Field(default_factory=list)
     video_url_list: list[str] = Field(default_factory=list)
+
+
+class GenerateVideoActivityResult(BaseModel):
+
+    video_url:str|None = Field(description="视频url",default=None)
+
+    return_last_frame:str|None = Field(description="视频最后一帧图片",default=None)
+
+    video_type:str|None = Field(description="视频类型",default=None)
