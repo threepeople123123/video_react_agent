@@ -42,7 +42,7 @@ class GenerateVideoWorkerParam(BaseModel):
 # 视频整体入参
 class VideoWokerParam(BaseModel):
     # 名称驱动每个activity的入参出参
-    name : str
+    name : str = Field(description="activity名称")
 
     # 入参数
     param : list[Any] | None = Field(description="具体的参数",default=None)

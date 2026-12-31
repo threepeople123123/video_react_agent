@@ -28,6 +28,9 @@ class ActivityDefineConfig(BaseModel):
     # 执行顺序，相同数字并行，不同数串行，根据数字大小拉决定指定顺序，正拍
     execution_sort :int
 
+    # 启动
+    off:bool
+
     # 每秒任务队列活动数上限
     max_task_queue_activities_per_second:int
 
@@ -50,6 +53,7 @@ VIDEO_GENERATE_ACTIVITIES = {
         ,execution_sort=1
         ,max_task_queue_activities_per_second=10
         ,maximum_attempts=2
+        ,off=True
     ) : generate_requirement_activity
 
     ,ActivityDefineConfig(
@@ -58,6 +62,7 @@ VIDEO_GENERATE_ACTIVITIES = {
         ,execution_sort=1
         ,max_task_queue_activities_per_second=10
         ,maximum_attempts=2
+        ,off=True
     ) : global_material_activity
 
     ,ActivityDefineConfig(
@@ -66,6 +71,7 @@ VIDEO_GENERATE_ACTIVITIES = {
         ,execution_sort=1
         ,max_task_queue_activities_per_second=10
         ,maximum_attempts=2
+        ,off=True
     ) : script_generate_activity
 
     ,ActivityDefineConfig(
@@ -74,6 +80,7 @@ VIDEO_GENERATE_ACTIVITIES = {
         ,execution_sort=1
         ,max_task_queue_activities_per_second=10
         ,maximum_attempts=2
+        ,off=True
     ) : storyboard_generate_activity
 
     ,ActivityDefineConfig(
@@ -82,6 +89,7 @@ VIDEO_GENERATE_ACTIVITIES = {
         ,execution_sort=1
         ,max_task_queue_activities_per_second=10
         ,maximum_attempts=2
+        ,off=True
     ) : generate_global_image_activity
 
     ,ActivityDefineConfig(
@@ -90,6 +98,7 @@ VIDEO_GENERATE_ACTIVITIES = {
         ,execution_sort=1
         ,max_task_queue_activities_per_second=10
         ,maximum_attempts=2
+        ,off=True
     ) : generate_video_activity
 
     ,ActivityDefineConfig(
@@ -98,6 +107,7 @@ VIDEO_GENERATE_ACTIVITIES = {
         ,execution_sort=1
         ,max_task_queue_activities_per_second=10
         ,maximum_attempts=2
+        ,off=True
     ) : generate_audio_activity
 
     ,ActivityDefineConfig(
@@ -106,6 +116,7 @@ VIDEO_GENERATE_ACTIVITIES = {
         ,execution_sort=1
         ,max_task_queue_activities_per_second=10
         ,maximum_attempts=2
+        ,off=True
     ) : download_file_and_merge_activity
     ,
 }
@@ -119,5 +130,6 @@ EDIT_VIDEO_ACTIVITIES = {
         ,execution_sort=1
         ,max_task_queue_activities_per_second=10
         ,maximum_attempts=2
+        ,off=True
     ) : las_video_edit_activity
 }
